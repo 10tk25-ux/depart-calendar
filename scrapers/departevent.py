@@ -33,7 +33,7 @@ STORE_URLS = {
 }
 
 DATE_RANGE_RE = re.compile(
-    r"(\d{1,2})/(\d{1,2})\s*[〜～~]\s*(?:(\d{1,2})/)?(\d{1,2})"
+    r"(\d{1,2})[/月](\d{1,2})日?[^\d〜～~]{0,6}[〜～~]\s*(?:(\d{1,2})[/月])?(\d{1,2})"
 )
 
 # 催事名として優先するキーワード（これを含む節を優先採用）
@@ -84,7 +84,7 @@ def _parse_date(text: str, base_year: int) -> tuple[str, str]:
         em = int(m.group(3)) if m.group(3) else sm
         ed = int(m.group(4))
         start = date(base_year, sm, sd)
-        end = date(base_year, em, ed) + timedelta(days=1)
+        end = date(base_year + (em < sm), em, ed) + timedelta(days=1)
         return start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")
     except ValueError:
         return "", ""
