@@ -22,6 +22,7 @@ STORE_MAP = {
     "伊勢丹新宿店": "新宿伊勢丹",
     "新宿伊勢丹": "新宿伊勢丹",
     "東武百貨店池袋店": "東武池袋",
+    "松坂屋上野店": "上野松坂屋",
 }
 
 # 催事サイトの公式URL（代替ソース使用時のリンク先）
@@ -30,6 +31,13 @@ STORE_URLS = {
     "新宿伊勢丹": "https://www.mistore.jp/store/shinjuku/event_calendar.html",
     "日本橋三越": "https://www.mistore.jp/store/nihombashi/event_calendar.html",
     "東武池袋": "https://www.tobu-dept.jp/ikebukuro/event/",
+    "上野松坂屋": "https://www.matsuzakaya.co.jp/ueno/event/",
+}
+
+# 見出しから催事場フロアが決まる店舗
+STORE_FLOORS = {
+    "東武池袋": "8F催事場",
+    "上野松坂屋": "本館6F催事場",
 }
 
 DATE_RANGE_RE = re.compile(
@@ -139,7 +147,7 @@ def _scrape_page(url: str, target_stores: set[str]) -> list[Event]:
                         start=start,
                         end=end,
                         url=STORE_URLS.get(current_store, ""),
-                        floor="8F催事場" if current_store == "東武池袋" else "",
+                        floor=STORE_FLOORS.get(current_store, ""),
                         category="食品",
                     ))
 
@@ -164,3 +172,7 @@ def scrape_mitsukoshi() -> list[Event]:
 
 
 def scrape_tobu() -> list[Event]: return _scrape_page(BUSSAN_URL, {"東武池袋"})
+
+
+def scrape_matsuzakaya() -> list[Event]:
+    return _scrape_page(BUSSAN_URL, {"上野松坂屋"})
