@@ -10,6 +10,16 @@
     "category": "食品"
   },
   {
+    "id": "6b0399e1b885",
+    "store": "東武池袋",
+    "title": "北海道物産展",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "floor": "8F催事場",
+    "url": "https://www.tobu-dept.jp/ikebukuro/event/",
+    "category": "食品"
+  },
+  {
     "id": "9c341ac981b1",
     "store": "京王新宿",
     "title": "京王チョコレートマーケット",
@@ -18,5 +28,15 @@
     "floor": "7F大催事場",
     "url": "https://www.keionet.com/info/shinjuku/event/valentine_2027.html",
     "category": ""
+  },
+  {
+    "id": "6d2763da79d1",
+    "store": "上野松坂屋",
+    "title": "北海道物産展",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "floor": "本館6F催事場",
+    "url": "https://www.matsuzakaya.co.jp/ueno/event/",
+    "category": "食品"
   }
 ]
