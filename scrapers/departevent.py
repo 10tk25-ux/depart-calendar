@@ -121,9 +121,8 @@ def _scrape_page(url: str, target_stores: set[str]) -> list[Event]:
                         current_store = store_name
                         break
                 else:
-                    # マッピングにない見出しが来たらリセット
-                    if current_store and not any(k in text for k in STORE_MAP):
-                        current_store = None
+                    # 対象店舗以外の見出しが来たらリセット（別店舗の表を取り込まない）
+                    current_store = None
 
             elif tag.name == "table" and current_store:
                 for row in tag.find_all("tr"):
