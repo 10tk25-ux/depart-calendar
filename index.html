@@ -203,6 +203,7 @@
     .fc-event.ev-taka   { background: linear-gradient(to right, #C46A62, #E08A82) !important; border-color: transparent !important; }
     .fc-event.ev-isetan { background: linear-gradient(to right, #9470B2, #B892CE) !important; border-color: transparent !important; }
     .fc-event.ev-mitsu  { background: linear-gradient(to right, #C87E38, #E8A055) !important; border-color: transparent !important; }
+    .fc-event.ev-matsu  { background: linear-gradient(to right, #6F8F3A, #93B45C) !important; border-color: transparent !important; }
 
     /* ── バックドロップ ─────────────────────── */
     #ev-backdrop {
@@ -358,6 +359,7 @@ const STORE_COLORS = {
   "新宿高島屋": "#C46A62",
   "新宿伊勢丹": "#9470B2",
   "日本橋三越": "#C87E38",
+  "上野松坂屋": "#6F8F3A",
 };
 
 const STORE_CLASS = {
@@ -366,6 +368,7 @@ const STORE_CLASS = {
   "新宿高島屋": "ev-taka",
   "新宿伊勢丹": "ev-isetan",
   "日本橋三越": "ev-mitsu",
+  "上野松坂屋": "ev-matsu",
 };
 
 const activeStores = new Set(Object.keys(STORE_COLORS));
@@ -444,6 +447,7 @@ const STORE_GRADIENTS = {
   "新宿高島屋": "linear-gradient(145deg, #C46A62 0%, #E08A82 100%)",
   "新宿伊勢丹": "linear-gradient(145deg, #9470B2 0%, #B892CE 100%)",
   "日本橋三越": "linear-gradient(145deg, #C87E38 0%, #E8A055 100%)",
+  "上野松坂屋": "linear-gradient(145deg, #6F8F3A 0%, #93B45C 100%)",
 };
 
 let _activeRect = null;

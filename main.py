@@ -22,6 +22,7 @@ def run():
         # departevent.net: bussan.html で物産展系を補完
         ("新宿高島屋", departevent.scrape_takashimaya),
         ("日本橋三越", departevent.scrape_mitsukoshi),
+        ("上野松坂屋", departevent.scrape_matsuzakaya),
     ]
 
     for name, fn in scrapers:
