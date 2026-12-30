@@ -397,7 +397,7 @@ function toFCEvents(events) {
     .forEach(e => {
       const color      = STORE_COLORS[e.store] || "#607D8B";
       const storeClass = STORE_CLASS[e.store]  || "";
-      const label      = `[${e.store.replace(/池袋|新宿|日本橋/, "")}] ${e.title}`;
+      const label      = `[${e.store.replace(/池袋|新宿|日本橋|上野/, "")}] ${e.title}`;
       const base       = { title: label, allDay: true, color, extendedProps: e };
 
       const startDate = new Date(e.start);
